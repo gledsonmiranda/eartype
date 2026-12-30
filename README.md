@@ -143,12 +143,39 @@ npm run corpus   # downloads the real captions one of the tests uses (optional)
 npm run build && npm start   # production build
 ```
 
+### Database
+
+A local Postgres 18 runs in Docker (`compose.yaml`). **No feature uses it yet** —
+progress still lives in the browser — so the app runs fine without it.
+The scripts expect Windows with Docker installed inside the default WSL distro;
+anywhere else, run the same `docker compose` commands directly:
+
+```bash
+npm run db:up     # starts Postgres on 127.0.0.1:5432 and waits until it is ready
+npm run db:down   # stops it; the data stays in a Docker volume
+```
+
+Copy `DATABASE_URL` from `.env.example` into `.env.local`, then check
+`GET /api/v1/status`:
+
+```json
+{
+  "updatedAt": "2026-12-20T12:00:00.000Z",
+  "database": { "version": "18.7", "maxConnections": 100, "openedConnections": 1 }
+}
+```
+
+`openedConnections` counts every connection open to the database, idle or not.
+When the database cannot be reached the route answers 503 with the code
+`database-unavailable`.
+
 ### Environment
 
 Set in `.env.local` (loaded by Next, kept out of git):
 
 | variable | effect |
 | --- | --- |
+| `DATABASE_URL` | Postgres connection string (see `.env.example`) |
 | `YT_DLP_PATH` | path to the `yt-dlp` executable, when it is not on `PATH` |
 | `TRANSCRIPT_CACHE=off` | disables the on-disk caption cache |
 | `LIBRARY_WRITABLE=1` | allows library writes in a production build |
@@ -194,13 +221,17 @@ app/
   vocabulary/            vocabulary practice and the word list (words/)
   api/transcript/        route that shells out to yt-dlp
   api/translate/         route that translates one subtitle line
+  api/v1/status/         current time and database health
   components/            one PascalCase folder per component
 content/
   library/               shipped videos: captions + meta.json per videoId
   vocabulary/            words.json, past-tense.json
+infra/
+  database.ts            Postgres connection pool
 lib/
   captions/              SRT/VTT parser, cue splitter, re-timing, segmenter, SRT writer
   correction/            normalization and word-by-word diff
+  database/              database status query
   library/               reads the library from disk
   player/                polled pause (pure) + IFrame API (DOM)
   practice/              session state, saved progress, word slots

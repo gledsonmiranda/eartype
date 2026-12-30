@@ -1,0 +1,27 @@
+# Local development database. The credentials are not secret: the port is bound
+# to this machine only. `.env.example` has the matching DATABASE_URL.
+name: eartype
+
+services:
+  database:
+    image: postgres:18-alpine
+    # Comes back by itself when WSL (and Docker with it) starts again.
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: eartype
+      POSTGRES_PASSWORD: eartype
+      POSTGRES_DB: eartype
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Since Postgres 18 the image keeps data in a versioned subfolder, so the
+      # volume goes on the parent of the old `/var/lib/postgresql/data`.
+      - database-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U eartype -d eartype"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  database-data:

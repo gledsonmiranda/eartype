@@ -54,7 +54,10 @@ browser check is the only proof a screen works.
   and are listed in the README; update both together.
 - **Persistence is localStorage only**, through `lib/storage/local.ts`, which
   turns every failure into "nothing saved". Video progress is keyed by segment
-  `startMs`, not index. There is no backend database and no login.
+  `startMs`, not index. There is no login.
+- **The database has no feature on it yet.** Postgres runs in Docker
+  inside WSL (`npm run db:up`) and only `GET /api/v1/status` queries it. The pool lives in
+  `infra/database.ts`; `lib/` gets `query` injected and never imports it.
 - **Icons:** Phosphor (`@phosphor-icons/react`). Styling: Tailwind v4, scales
   in `docs/DESIGN.md`.
 - `next` is 16.x — check `node_modules/next/dist/docs/` before using a Next API
@@ -99,6 +102,7 @@ reused or renumbered. `tests/vocabulary/content.test.ts` validates the files.
 
 | variable | effect |
 | --- | --- |
+| `DATABASE_URL` | Postgres connection string (see `.env.example`) |
 | `YT_DLP_PATH` | path to the `yt-dlp` binary (Windows: usually outside `PATH`) |
 | `TRANSCRIPT_CACHE=off` | disables the on-disk caption cache in `.cache/` |
 | `LIBRARY_WRITABLE=1` | allows adding/removing library videos in a production build |
@@ -110,3 +114,12 @@ Google Analytics loads only in production builds.
 Conventional commits (`feat:`, `fix:`, `chore:`), one feature per branch
 (`feat/<name>`), merged to `main` through a PR. Adding a library video is a
 `chore: add a new video` commit straight to `main`.
+
+Merge a PR only when the user says so. After **every** merge into `main`,
+always finish with the cleanup:
+
+1. Update the local `main`: `git switch main`, then `git pull --ff-only`.
+2. Delete the branches already merged into `main`, on GitHub
+   (`git push origin --delete <branch>`) and locally (`git branch -d <branch>`),
+   then run `git fetch --prune`. Use `-d`, never `-D`: it refuses to delete
+   work that is not merged. Never delete `main` or an unmerged branch.
