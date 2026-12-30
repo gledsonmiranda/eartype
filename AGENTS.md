@@ -114,3 +114,12 @@ Google Analytics loads only in production builds.
 Conventional commits (`feat:`, `fix:`, `chore:`), one feature per branch
 (`feat/<name>`), merged to `main` through a PR. Adding a library video is a
 `chore: add a new video` commit straight to `main`.
+
+Merge a PR only when the user says so. After **every** merge into `main`,
+always finish with the cleanup:
+
+1. Update the local `main`: `git switch main`, then `git pull --ff-only`.
+2. Delete the branches already merged into `main`, on GitHub
+   (`git push origin --delete <branch>`) and locally (`git branch -d <branch>`),
+   then run `git fetch --prune`. Use `-d`, never `-D`: it refuses to delete
+   work that is not merged. Never delete `main` or an unmerged branch.
