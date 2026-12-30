@@ -145,15 +145,15 @@ npm run dev      # starts Postgres, then the app on http://localhost:3000
 npm run check    # typecheck + lint + tests — what runs before a commit
 npm test         # tests only
 npm run corpus   # downloads the real captions one of the tests uses (optional)
-npm run build && npm start   # production build
+npm run build && npm start   # production build; start also brings Postgres up
 ```
 
 ### Database
 
 A local Postgres 18 runs in Docker (`compose.yaml`). **No feature uses it yet** —
 progress still lives in the browser — but
-`npm run dev` starts it on 127.0.0.1:5432 and waits until it is ready before
-starting the app. It keeps running after the app stops; `npm run db:down` stops
+`npm run dev` and `npm start` bring it up on 127.0.0.1:5432 and wait until it is
+ready before starting the app. `npm run build` does not need it. It keeps running after the app stops; `npm run db:down` stops
 it, and the data stays in a Docker volume.
 
 Copy `DATABASE_URL` from `.env.example` into `.env.local`, then check

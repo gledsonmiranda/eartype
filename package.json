@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "docker compose up -d --wait && next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "docker compose up -d --wait && next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

@@ -55,8 +55,9 @@ browser check is the only proof a screen works.
 - **Persistence is localStorage only**, through `lib/storage/local.ts`, which
   turns every failure into "nothing saved". Video progress is keyed by segment
   `startMs`, not index. There is no login.
-- **The database has no feature on it yet.** `npm run dev` starts Postgres in
-  Docker before the app, and only `GET /api/v1/status` queries it. The pool
+- **The database has no feature on it yet.** `npm run dev` and `npm start`
+  start Postgres in Docker before the app. Keep Docker out of `npm run build`:
+  Vercel runs it. Only `GET /api/v1/status` queries it. The pool
   lives in `infra/database.ts`; `lib/` gets `query` injected and never imports it.
 - **The project runs inside WSL**, from `~/code/eartype`. Run npm there, not on
   Windows: `node_modules` holds Linux binaries and Docker exists only in WSL.
