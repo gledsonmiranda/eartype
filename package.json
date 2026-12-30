@@ -10,18 +10,22 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "db:up": "wsl -e docker compose up -d --wait",
+    "db:down": "wsl -e docker compose down",
     "corpus": "node scripts/fetch-corpus.mjs",
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
     "next": "16.4.5",
+    "pg": "^8.23.1",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^24",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
