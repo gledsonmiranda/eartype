@@ -110,6 +110,9 @@ reused or renumbered. `tests/vocabulary/content.test.ts` validates the files.
 | `TRANSCRIPT_CACHE=off` | disables the on-disk caption cache in `.cache/` |
 | `LIBRARY_WRITABLE=1` | allows adding/removing library videos in a production build |
 
+Production needs only `DATABASE_URL` (`.env.production.example`; set in the
+project settings on Vercel). Never commit a filled-in env file.
+
 Google Analytics loads only in production builds.
 
 ## Git

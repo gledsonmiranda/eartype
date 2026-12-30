@@ -181,6 +181,11 @@ Set in `.env.local` (loaded by Next, kept out of git):
 | `TRANSCRIPT_CACHE=off` | disables the on-disk caption cache |
 | `LIBRARY_WRITABLE=1` | allows library writes in a production build |
 
+**Production needs only `DATABASE_URL`**, pointing at a hosted Postgres; the
+others are for a local machine. The template is `.env.production.example`, and on
+Vercel the variable is set in the project's settings. `.env.local` wins over
+`.env.production`, so `npm start` on this machine keeps using the local database.
+
 Google Analytics 4 loads only in production builds, after hydration.
 
 ## Optional: `yt-dlp`
