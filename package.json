@@ -3,15 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "docker compose up -d --wait && next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:up": "wsl -e docker compose up -d --wait",
-    "db:down": "wsl -e docker compose down",
+    "db:down": "docker compose down",
     "corpus": "node scripts/fetch-corpus.mjs",
     "check": "npm run typecheck && npm run lint && npm test"
   },

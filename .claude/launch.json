@@ -3,14 +3,14 @@
   "configurations": [
     {
       "name": "dev",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeExecutable": "wsl",
+      "runtimeArgs": ["-e", "bash", "-lic", "cd ~/code/eartype && npm run dev"],
       "port": 3000
     },
     {
       "name": "prod",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "start", "--", "-p", "3001"],
+      "runtimeExecutable": "wsl",
+      "runtimeArgs": ["-e", "bash", "-lic", "cd ~/code/eartype && npm run start -- -p 3001"],
       "port": 3001
     }
   ]

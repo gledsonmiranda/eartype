@@ -134,9 +134,14 @@ progress, and import it back (or on another browser).
 
 ## Running
 
+The project runs on Linux with Docker; on Windows, inside WSL. Clone it into the
+WSL home folder (`~/code/eartype`), not under `/mnt/c`: file access there is slow
+and `next dev` does not see edits. The browser on Windows opens
+`http://localhost:3000` as usual.
+
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # starts Postgres, then the app on http://localhost:3000
 npm run check    # typecheck + lint + tests — what runs before a commit
 npm test         # tests only
 npm run corpus   # downloads the real captions one of the tests uses (optional)
@@ -146,14 +151,10 @@ npm run build && npm start   # production build
 ### Database
 
 A local Postgres 18 runs in Docker (`compose.yaml`). **No feature uses it yet** —
-progress still lives in the browser — so the app runs fine without it.
-The scripts expect Windows with Docker installed inside the default WSL distro;
-anywhere else, run the same `docker compose` commands directly:
-
-```bash
-npm run db:up     # starts Postgres on 127.0.0.1:5432 and waits until it is ready
-npm run db:down   # stops it; the data stays in a Docker volume
-```
+progress still lives in the browser — but
+`npm run dev` starts it on 127.0.0.1:5432 and waits until it is ready before
+starting the app. It keeps running after the app stops; `npm run db:down` stops
+it, and the data stays in a Docker volume.
 
 Copy `DATABASE_URL` from `.env.example` into `.env.local`, then check
 `GET /api/v1/status`:
