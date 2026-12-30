@@ -55,9 +55,12 @@ browser check is the only proof a screen works.
 - **Persistence is localStorage only**, through `lib/storage/local.ts`, which
   turns every failure into "nothing saved". Video progress is keyed by segment
   `startMs`, not index. There is no login.
-- **The database has no feature on it yet.** Postgres runs in Docker
-  inside WSL (`npm run db:up`) and only `GET /api/v1/status` queries it. The pool lives in
-  `infra/database.ts`; `lib/` gets `query` injected and never imports it.
+- **The database has no feature on it yet.** `npm run dev` and `npm start`
+  start Postgres in Docker before the app. Keep Docker out of `npm run build`:
+  Vercel runs it. Only `GET /api/v1/status` queries it. The pool
+  lives in `infra/database.ts`; `lib/` gets `query` injected and never imports it.
+- **The project runs inside WSL**, from `~/code/eartype`. Run npm there, not on
+  Windows: `node_modules` holds Linux binaries and Docker exists only in WSL.
 - **Icons:** Phosphor (`@phosphor-icons/react`). Styling: Tailwind v4, scales
   in `docs/DESIGN.md`.
 - `next` is 16.x — check `node_modules/next/dist/docs/` before using a Next API
@@ -106,6 +109,9 @@ reused or renumbered. `tests/vocabulary/content.test.ts` validates the files.
 | `YT_DLP_PATH` | path to the `yt-dlp` binary (Windows: usually outside `PATH`) |
 | `TRANSCRIPT_CACHE=off` | disables the on-disk caption cache in `.cache/` |
 | `LIBRARY_WRITABLE=1` | allows adding/removing library videos in a production build |
+
+Production needs only `DATABASE_URL` and it is set only in the
+Vercel panel: do not create a `.env.production` file.
 
 Google Analytics loads only in production builds.
 

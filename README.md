@@ -134,26 +134,27 @@ progress, and import it back (or on another browser).
 
 ## Running
 
+The project runs on Linux with Docker; on Windows, inside WSL. Clone it into the
+WSL home folder (`~/code/eartype`), not under `/mnt/c`: file access there is slow
+and `next dev` does not see edits. The browser on Windows opens
+`http://localhost:3000` as usual.
+
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # starts Postgres, then the app on http://localhost:3000
 npm run check    # typecheck + lint + tests — what runs before a commit
 npm test         # tests only
 npm run corpus   # downloads the real captions one of the tests uses (optional)
-npm run build && npm start   # production build
+npm run build && npm start   # production build; start also brings Postgres up
 ```
 
 ### Database
 
 A local Postgres 18 runs in Docker (`compose.yaml`). **No feature uses it yet** —
-progress still lives in the browser — so the app runs fine without it.
-The scripts expect Windows with Docker installed inside the default WSL distro;
-anywhere else, run the same `docker compose` commands directly:
-
-```bash
-npm run db:up     # starts Postgres on 127.0.0.1:5432 and waits until it is ready
-npm run db:down   # stops it; the data stays in a Docker volume
-```
+progress still lives in the browser — but
+`npm run dev` and `npm start` bring it up on 127.0.0.1:5432 and wait until it is
+ready before starting the app. `npm run build` does not need it. It keeps running after the app stops; `npm run db:down` stops
+it, and the data stays in a Docker volume.
 
 Copy `DATABASE_URL` from `.env.example` into `.env.local`, then check
 `GET /api/v1/status`:
@@ -179,6 +180,11 @@ Set in `.env.local` (loaded by Next, kept out of git):
 | `YT_DLP_PATH` | path to the `yt-dlp` executable, when it is not on `PATH` |
 | `TRANSCRIPT_CACHE=off` | disables the on-disk caption cache |
 | `LIBRARY_WRITABLE=1` | allows library writes in a production build |
+
+**Production needs only `DATABASE_URL`**, pointing at a hosted Postgres; the
+others are for a local machine. It is set only in the Vercel panel (Settings >
+Environment Variables), never in a file here. Until it is set, the live
+`/api/v1/status` answers 503 and everything else works.
 
 Google Analytics 4 loads only in production builds, after hydration.
 
